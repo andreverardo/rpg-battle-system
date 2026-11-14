@@ -23,6 +23,11 @@ public abstract class Character {
         this.weapon = weapon;
     }
 
+    // Verifica se possui um nome digitado pelo cliente
+    public boolean hasCustomName() {
+        return name != null && !name.isBlank();
+    }
+
     // Metodo de atacar o oponente.
     public void attack(Character target) {
        double damageDealt = this.weapon.rollDamage();

@@ -1,5 +1,7 @@
 package com.andreverardo.rpgbattle.ui;
 
+import com.andreverardo.rpgbattle.characters.Character;
+
 import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Scanner;
@@ -30,5 +32,24 @@ public class ConsoleUi {
         System.out.println(this.bundle.getString("player.name.request"));
         String playerName = scanner.next();
         return playerName;
+    }
+
+    public int requestCharacterClass(){
+        System.out.println(this.bundle.getString("player.class.request"));
+        int playerClass = scanner.nextInt();
+        return playerClass;
+    }
+
+    public String resolveCharacterName(Character character) {
+        if(character.hasCustomName()){
+            return character.getName();
+        } else {
+           return switch (character.getcharacterClass()){
+                case WARRIOR -> this.bundle.getString("class.warrior");
+                case WIZARD -> this.bundle.getString("class.wizard");
+                case HUNTER -> this.bundle.getString("class.hunter");
+                case ASSASSIN -> this.bundle.getString("class.assassin");
+            };
+        }
     }
 }
