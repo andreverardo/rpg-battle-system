@@ -10,6 +10,8 @@ public class CombatEngine {
         String playerName = ui.requestPlayerName();
         Character player = PlayerFactory.createPlayer(playerName, ui.requestCharacterClass());
         Character randomEnemy = EnemyFactory.createRandomEnemy();
+        System.out.println(player);
+        System.out.println(randomEnemy);
 
     }
 }

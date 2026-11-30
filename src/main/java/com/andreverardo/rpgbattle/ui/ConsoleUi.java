@@ -44,7 +44,7 @@ public class ConsoleUi {
         if(character.hasCustomName()){
             return character.getName();
         } else {
-           return switch (character.getcharacterClass()){
+           return switch (character.getCharacterClass()){
                 case WARRIOR -> this.bundle.getString("class.warrior");
                 case WIZARD -> this.bundle.getString("class.wizard");
                 case HUNTER -> this.bundle.getString("class.hunter");

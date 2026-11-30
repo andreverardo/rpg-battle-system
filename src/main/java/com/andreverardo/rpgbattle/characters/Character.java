@@ -2,45 +2,50 @@ package com.andreverardo.rpgbattle.characters;
 
 import com.andreverardo.rpgbattle.weapons.Weapon;
 
+import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 
 public abstract class Character {
+    private static final double MIN_DEFENSE_MITIGATION = 0.4;
+    private static final double MAX_DEFENSE_MITIGATION = 0.7;
     private String name;
     private double currentHealth;
     private double maxHealth;
-    private static final double MIN_DEFENSE_MITIGATION = 0.4;
-    private static final double MAX_DEFENSE_MITIGATION = 0.7;
     private Weapon weapon;
     private CharacterClass characterClass;
 
-
-    // Constructor da criação do personagem.
     public Character(double currentHealth, String name, double maxHealth, CharacterClass characterClass, Weapon weapon) {
         this.currentHealth = currentHealth;
         this.name = name;
         this.maxHealth = maxHealth;
-        this.characterClass = characterClass;
-        this.weapon = weapon;
+        validateHealthLimits(currentHealth, maxHealth);
+        this.characterClass = Objects.requireNonNull(characterClass);
+        this.weapon = Objects.requireNonNull(weapon);
     }
 
-    // Verifica se possui um nome digitado pelo cliente
     public boolean hasCustomName() {
         return name != null && !name.isBlank();
     }
 
-    // Metodo de atacar o oponente.
+    private void validateHealthLimits(double currentHealth, double maxHealth) {
+        if(maxHealth <= 0 || currentHealth <= 0) {
+            throw new IllegalArgumentException("Maximum health or current health must be greater than 0 during character creation.");
+        }
+        if(currentHealth > maxHealth) {
+            throw new IllegalArgumentException("Current health cannot be greater than maximum health.");
+        }
+    }
+
     public void attack(Character target) {
        double damageDealt = this.weapon.rollDamage();
         target.takeDamage(damageDealt);
     }
 
-    // randomização da defesa dos personagens.
     private boolean rollDefense(){
         return ThreadLocalRandom.current().nextBoolean();
     }
 
-    public void takeDamage(double damage){
-        // Descobrir se defendeu (true ou false) usando o metodo rollDefense
+    private void takeDamage(double damage){
         boolean defended = rollDefense();
         if(defended){
             damage = calculateDamageReduction(damage);
@@ -48,24 +53,16 @@ public abstract class Character {
         }
         currentHealth -= damage;
     }
-    // Calculo de redução de dano
-    public double calculateDamageReduction (double damage){
+
+    private double calculateDamageReduction (double damage){
         double mitigationRate = ThreadLocalRandom.current().nextDouble(MIN_DEFENSE_MITIGATION, MAX_DEFENSE_MITIGATION);
         double reducedDamage = mitigationRate * damage;
         return (damage - reducedDamage);
     }
 
-
-    // Checagem se o personagem está vivo ou não.
     public boolean isAlive(){
-        if (currentHealth <= 0) {
-            return false;
-        } else {
-            return true;
-        }
+        return currentHealth > 0;
     }
-
-
 
     public String getName() {
         return name;
@@ -79,24 +76,11 @@ public abstract class Character {
         return currentHealth;
     }
 
-    public void setCurrentHealth(double currentHealth) {
-        this.currentHealth = currentHealth;
-    }
-
     public double getMaxHealth() {
         return maxHealth;
     }
 
-    public void setMaxHealth(double maxHealth) {
-        this.maxHealth = maxHealth;
-    }
-
-
-    public CharacterClass getcharacterClass() {
+    public CharacterClass getCharacterClass() {
         return characterClass;
-    }
-
-    public void setTipoClasse(CharacterClass characterClass) {
-        this.characterClass = characterClass;
     }
 }
