@@ -3,6 +3,6 @@ package com.andreverardo.rpgbattle.weapons;
 public class Handaxe  extends Weapon{
 
     public Handaxe() {
-        super("Machado", 40, 60);
+        super("Handaxe", 40, 60);
     }
 }
