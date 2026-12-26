@@ -1,38 +1,47 @@
 # ⚔️ RPG Battle System
 
-Sistema de batalha por turnos desenvolvido em **Java**, construído como laboratório prático para aplicação de **Engenharia de Software**, **Programação Orientada a Objetos (POO)** e **Clean Code**.
+Jogo de batalha para console em **Java puro**, que estou construindo para praticar Programação Orientada a Objetos.
 
-## 🎯 Objetivo do Projeto
-O propósito deste projeto não é apenas criar um jogo de console, mas sim demonstrar a capacidade de projetar um sistema modular e sustentável. O foco principal está na separação de responsabilidades, baixo acoplamento e na utilização de recursos nativos do Java para resolver problemas reais de arquitetura.
+> **Em desenvolvimento:** o combate por turnos ainda não está ligado ao fluxo do jogo.
 
-## ⚙️ Arquitetura e Boas Práticas Aplicadas
+## O que funciona hoje
 
-- **Princípios SOLID (SRP):** Separação rigorosa entre a lógica de domínio/negócio (`CombatEngine`, `Character`) e a camada de apresentação (`ConsoleUi`). O motor do jogo não interage diretamente com o terminal.
-- **Internacionalização (i18n):** Implementação de sistema multi-idioma (Português e Inglês) utilizando a API nativa `java.util.ResourceBundle` e `Locale`, injetada dinamicamente via interface.
-- **Design Patterns:** Utilização do padrão *Factory* (`EnemyFactory`) para encapsular a complexidade da geração aleatória de oponentes.
-- **Pilares da POO:**
-    - **Composição:** Entidades não são apenas heranças secas; um `Character` possui (has-a) uma `Weapon` e uma `CharacterClass`.
-    - **Abstração e Herança:** Classes base abstratas garantindo o contrato para instâncias específicas (Warrior, Wizard, Dagger, Sword).
-    - **Encapsulamento e Polimorfismo:** Proteção do estado das entidades e sobrescrita de comportamentos dinâmicos injetados via construtores limpos (uso de `super()`).
-- **Performance e Concorrência:** Geração de dados aleatórios e mitigação de danos estruturadas com `ThreadLocalRandom` em vez da classe padrão genérica.
+- Escolha do idioma: português ou inglês
+- Entrada do nome e da classe do jogador
+- Sorteio aleatório de um oponente
+- Criação do jogador e do oponente com vida e arma próprias de cada classe
 
-## 🚀 Tecnologias Utilizadas
-- **Linguagem:** Java (JDK 26)
-- **Paradigma:** Orientação a Objetos
-- **Ferramentas:** Git, GitHub, IntelliJ IDEA (sem dependências externas de frameworks)
+A lógica de ataque, dano e defesa já está escrita, mas o programa ainda não a executa.
 
-## 📌 Estado de Desenvolvimento
+## Classes
 
-- [x] Estruturação da base arquitetural de Entidades e Armas.
-- [x] Implementação do padrão Factory para sorteio aleatório de oponente.
-- [x] Desacoplamento da Interface de Usuário (ConsoleUi) do Domínio (CombatEngine).
-- [x] Suporte Multi-idioma (i18n) configurado.
-- [ ] **(Próximo passo)** Menu interativo para criação de personagem do jogador (nome e classe).
-- [ ] Mecânica completa de combate por turnos com mitigação dinâmica de danos.
+| Classe    | Vida | Arma    | Dano    |
+|-----------|------|---------|---------|
+| Guerreiro | 150  | Sword   | 30 a 50 |
+| Mago      | 110  | Staff   | 25 a 70 |
+| Assassino | 90   | Dagger  | 25 a 40 |
+| Caçador   | 130  | Handaxe | 40 a 60 |
 
-## 💻 Como Executar o Projeto
+## O que pratiquei aqui
 
-1. Clone este repositório na sua máquina local.
-2. Abra a pasta do projeto na sua IDE de preferência (IntelliJ IDEA, Eclipse, etc.).
-3. Garanta que a pasta `src/main/resources` esteja marcada como "Resources Root".
-4. Execute a classe principal `CombatEngine` localizada no pacote `engine`.
+- **Herança e classes abstratas:** `Character` e `Weapon`
+- **Composição:** cada `Character` tem uma `Weapon`
+- **Enum:** `CharacterClass`
+- **Factory estática:** `PlayerFactory` e `EnemyFactory`
+- **Internacionalização:** `ResourceBundle` e `Locale`
+
+## Próximos passos
+
+- [ ] Mostrar nome, classe e vida dos personagens na tela
+- [ ] Validar as entradas do jogador
+- [ ] Implementar o combate por turnos
+- [ ] Dar um comportamento próprio a cada classe (polimorfismo)
+
+## Como executar
+
+Requer **JDK 25 ou superior**.
+
+1. Clone o repositório.
+2. Abra a pasta no IntelliJ IDEA.
+3. Marque `src/main/resources` como *Resources Root*.
+4. Execute a classe `CombatEngine`, no pacote `engine`.
