@@ -41,20 +41,19 @@ public abstract class Character {
         target.takeDamage(damageDealt);
     }
 
-    private boolean rollDefense(){
+    private boolean rollDefense() {
         return ThreadLocalRandom.current().nextBoolean();
     }
 
-    private void takeDamage(double damage){
+    private void takeDamage(double damage) {
         boolean defended = rollDefense();
-        if(defended){
+        if (defended) {
             damage = calculateDamageReduction(damage);
-
         }
          currentHealth = Math.max(0, currentHealth - damage);
     }
 
-    private double calculateDamageReduction (double damage){
+    private double calculateDamageReduction (double damage) {
         double mitigationRate = ThreadLocalRandom.current().nextDouble(MIN_DEFENSE_MITIGATION, MAX_DEFENSE_MITIGATION);
         double reducedDamage = mitigationRate * damage;
         return (damage - reducedDamage);
