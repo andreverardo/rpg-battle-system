@@ -51,7 +51,7 @@ public abstract class Character {
             damage = calculateDamageReduction(damage);
 
         }
-        currentHealth -= damage;
+         currentHealth = Math.max(0, currentHealth - damage);
     }
 
     private double calculateDamageReduction (double damage){
