@@ -8,13 +8,14 @@ import java.util.Scanner;
 
 public class ConsoleUi {
     private ResourceBundle bundle;
-    private Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner = new Scanner(System.in);
 
-    public void chooseLanguage(){
+    public void chooseLanguage() {
         Locale selectedLocale = null;
         this.bundle = ResourceBundle.getBundle("messages", Locale.getDefault());
         System.out.println(this.bundle.getString("menu.language"));
         int languageChoice = scanner.nextInt();
+        scanner.nextLine();
         switch (languageChoice) {
             case 1:
                 selectedLocale = new Locale("pt", "BR");
@@ -26,25 +27,44 @@ public class ConsoleUi {
                 selectedLocale = new Locale("pt", "BR");
         }
         this.bundle = ResourceBundle.getBundle("messages", selectedLocale);
+
     }
 
-    public String requestPlayerName(){
+    public String requestPlayerName() {
         System.out.println(this.bundle.getString("player.name.request"));
-        String playerName = scanner.next();
+        String playerName = scanner.nextLine().trim();
+        while (playerName.isBlank()) {
+            System.out.println(this.bundle.getString("player.name.isblank"));
+            System.out.println(this.bundle.getString("player.name.request"));
+            playerName = scanner.nextLine().trim();
+        }
         return playerName;
     }
 
-    public int requestCharacterClass(){
+    public int requestCharacterClass() {
         System.out.println(this.bundle.getString("player.class.request"));
-        int playerClass = scanner.nextInt();
-        return playerClass;
+        int classChoice;
+        do {
+            while(!scanner.hasNextInt()){
+                System.out.println(this.bundle.getString("player.class.error.invalid_type_int"));
+                scanner.nextLine();
+            }
+            classChoice = scanner.nextInt();
+            if (classChoice > 4 || classChoice <= 0) {
+                System.out.println(this.bundle.getString("player.class.error.out_of_range"));
+            }
+            scanner.nextLine();
+
+        } while(classChoice > 4 || classChoice <= 0);
+
+        return classChoice;
     }
 
     public String resolveCharacterName(Character character) {
-        if(character.hasCustomName()){
+        if (character.hasCustomName()) {
             return character.getName();
         } else {
-           return switch (character.getCharacterClass()){
+            return switch (character.getCharacterClass()) {
                 case WARRIOR -> this.bundle.getString("class.warrior");
                 case WIZARD -> this.bundle.getString("class.wizard");
                 case HUNTER -> this.bundle.getString("class.hunter");
